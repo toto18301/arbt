@@ -1,0 +1,59 @@
+app:
+  mode: paper             # paper | live
+  max_concurrent: 1
+  poll_window_ms: 50
+  timezone: UTC
+
+exchanges:
+  binance:
+    name: binance
+    api_key: "YOUR_BINANCE_KEY"
+    api_secret: "YOUR_BINANCE_SECRET"
+    spot_endpoint: "https://api.binance.com"
+    ws_endpoint: "wss://stream.binance.com:9443/ws"
+    taker_fee_bps: 10    # 0.10%
+  kraken:
+    name: kraken
+    api_key: "YOUR_KRAKEN_KEY"
+    api_secret: "YOUR_KRAKEN_SECRET"
+    spot_endpoint: "https://api.kraken.com"
+    ws_endpoint: "wss://ws.kraken.com"
+    taker_fee_bps: 26    # 0.26% typical start tier
+
+pairs:
+  - symbol: BTC/USDT
+    enabled: true
+    size:
+      balance_pct: 0.10
+      depth_pct: 0.05
+      min_usd: 10
+      max_usd: 25
+  - symbol: ETH/USDT
+    enabled: false
+    size:
+      balance_pct: 0.10
+      depth_pct: 0.05
+      min_usd: 10
+      max_usd: 25
+
+strategy:
+  style: conditional_rebalance
+  min_gross_gap_bps: 50     # 0.50%
+  slippage_buffer_bps: 10   # 0.10%
+  safety_buffer_bps: 10     # 0.10%
+  min_net_gap_bps: 20       # 0.20%
+  profit_floor_usd: 0.05
+
+risk:
+  daily_loss_stop_usd: 3.00
+  order_timeout_ms: 200
+  ws_stale_ms: 300
+  end_of_day_flatten: false
+
+paper:
+  starting_usdt_binance: 100
+  starting_usdt_kraken: 100
+
+logging:
+  csv_path: "data/logs/trades.csv"
+  level: info
